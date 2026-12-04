@@ -9,6 +9,9 @@
 <meta property="og:description" content="Prodotti digitali progettati, sviluppati e lanciati in autonomia.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="foto-edoardo.jpg">
+<link rel="alternate" hreflang="it" href="https://parentiedoardo.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://parentiedoardo.github.io/portfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://parentiedoardo.github.io/portfolio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Sora:wght@300;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -414,6 +417,13 @@ img.mark { border-radius: 10px; object-fit: contain; }
   header.top nav::-webkit-scrollbar { display: none; }
   .top-right { min-width: 0; max-width: 100%; }
   .to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; } }
+/* Selettore lingua */
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 .8rem var(--f-mono); overflow: hidden; }
+.lang-switch > * { padding: 7px 10px; line-height: 1; }
+header.top .lang-switch a { color: var(--muted); }
+header.top .lang-switch a:hover { color: var(--ink); background: var(--bg); }
+.lang-switch [aria-current] { background: var(--ink); color: var(--bg); }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 </style>
 </head>
 <body>
@@ -432,6 +442,7 @@ img.mark { border-radius: 10px; object-fit: contain; }
       <a href="#formazione">formazione</a>
       <a href="#contatti">contatti</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Lingua"><span aria-current="page" title="Versione italiana">IT</span><a href="en/" hreflang="en" lang="en" title="English version">EN</a></div>
     <button class="style-toggle" id="style-toggle" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>Stile classico</span></button>
     </div>
   </header>

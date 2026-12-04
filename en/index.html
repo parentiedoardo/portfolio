@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en" data-style="bento">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edoardo Parenti</title>
+<meta name="description" content="Edoardo Parenti: I design, build and launch digital products. TweakBlock, EnoList, Firmadocumenti and other projects.">
+<meta property="og:title" content="Edoardo Parenti · Portfolio">
+<meta property="og:description" content="Digital products designed, built and launched independently.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://parentiedoardo.github.io/portfolio/foto-edoardo.jpg">
+<link rel="alternate" hreflang="it" href="https://parentiedoardo.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://parentiedoardo.github.io/portfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://parentiedoardo.github.io/portfolio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Sora:wght@300;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una colonna editoriale stretta; i progetti come "scaffale" di schede prodotto, ognuna con dominio e cosa fa. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #141821;
+  --muted: #5a6273;
+  --line: #e1e4ea;
+  --accent: #2f56d9;
+  --accent-soft: #e6ecfd;
+  --todo-bg: #fff4d6;
+  --todo-line: #d99a00;
+  --todo-ink: #6b4a00;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117; --surface: #161a22; --ink: #e8ebf1; --muted: #9aa3b4; --line: #262c38;
+    --accent: #8aa4ff; --accent-soft: #1c2540;
+    --todo-bg: #3a2e0c; --todo-line: #c9930f; --todo-ink: #ffd98a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161a22; --ink: #e8ebf1; --muted: #9aa3b4; --line: #262c38;
+  --accent: #8aa4ff; --accent-soft: #1c2540;
+  --todo-bg: #3a2e0c; --todo-line: #c9930f; --todo-ink: #ffd98a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+
+.wrap { max-width: 880px; margin: 0 auto; }
+
+/* Avviso bozza: eliminare prima della pubblicazione */
+.draft-note {
+  margin-top: 16px;
+  font-size: .9rem; color: var(--todo-ink); background: var(--todo-bg);
+  border: 1px dashed var(--todo-line); border-radius: 10px; padding: 10px 14px;
+}
+.todo {
+  background: var(--todo-bg); color: var(--todo-ink);
+  outline: 1px dashed var(--todo-line); outline-offset: 2px; border-radius: 4px;
+  padding: 0 .25em;
+}
+
+/* Testata */
+header.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-block: 28px 0;
+  font-family: var(--f-mono); font-size: .8rem; color: var(--muted);
+}
+header.top nav { display: flex; gap: 18px; flex-wrap: wrap; }
+header.top a { color: var(--muted); text-decoration: none; }
+header.top a:hover { color: var(--ink); }
+
+.hero { padding-block: 72px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 40px; align-items: center; }
+.hero-text { display: grid; gap: 22px; min-width: 0; }
+.portrait {
+  width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% 30%;
+  border-radius: 18px; border: 1px solid var(--line); background: var(--surface);
+}
+.eyebrow { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; font-weight: 800; letter-spacing: -.035em;
+}
+.hero h1 span { color: var(--muted); font-weight: 500; }
+.hero p.lead { font-size: 1.25rem; line-height: 1.5; max-width: 34em; margin: 0; color: var(--ink); }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 .95rem var(--f-body); text-decoration: none;
+  padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+}
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { border-color: var(--ink); }
+
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--muted); }
+.facts b { color: var(--ink); font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
+
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; }
+.sec-head p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 30em; }
+
+/* Progetti */
+.projects { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.project.featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 32px; }
+.project.featured .p-body { display: grid; gap: 12px; align-content: start; }
+.p-top { display: flex; align-items: center; gap: 12px; }
+.mark {
+  width: 40px; height: 40px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; color: #fff;
+  font: 700 1.05rem var(--f-display);
+}
+.p-top h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
+.domain { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); text-decoration: none; display: block; }
+.domain:hover { color: var(--accent); }
+.project p { margin: 0; color: var(--ink); }
+.feat { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .95rem; color: var(--muted); }
+.feat li { padding-left: 16px; position: relative; }
+.feat li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip {
+  font-family: var(--f-mono); font-size: .75rem; padding: 4px 9px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.chip.plain { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.featured .side {
+  border-left: 1px solid var(--line); padding-left: 28px; display: grid; gap: 10px; align-content: start;
+}
+.side h4 { margin: 0; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.price { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; padding-block: 6px; border-bottom: 1px dashed var(--line); }
+.price span:last-child { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* Competenze */
+.skills { display: grid; gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skills h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.skills p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Esperienza */
+.timeline { display: grid; gap: 0; }
+.role { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 20px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.role:last-child { border-bottom: 0; }
+.role time { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); padding-top: 3px; }
+.role h3 { font-size: 1.1rem; font-weight: 700; }
+.role .org { color: var(--muted); font-size: .95rem; }
+.role p { margin: 6px 0 0; }
+
+/* Contatti */
+.contact { display: grid; gap: 18px; }
+.contact h2 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; max-width: 16em; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+footer { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; font-family: var(--f-mono); border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .project.featured { grid-template-columns: minmax(0, 1fr); }
+  .featured .side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .role { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .hero { padding-block: 40px 40px; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .portrait { order: -1; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; object-position: 40% 35%; }
+}
+
+/* Formazione, lingue, altri progetti */
+.role .feat { margin-top: 8px; }
+.edu { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 40px; align-items: start; }
+.langs { display: grid; gap: 4px; }
+.langs h4 { margin: 0 0 6px; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.side-projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side-projects h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.side-projects p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) {
+  .edu, .side-projects { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Caso di studio */
+.case { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 40px; align-items: start; }
+.case-text { display: grid; gap: 22px; min-width: 0; }
+.case-text h4 { font-family: var(--f-display); font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
+.case-block { display: grid; gap: 24px; padding-block: 8px 48px; }
+.case-block + .case-block { border-top: 1px dashed var(--line); padding-top: 40px; }
+.case-head { display: grid; gap: 6px; }
+.case-head h3 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; }
+.case-head p { margin: 0; color: var(--muted); }
+.case-text p { margin: 0; }
+.case-side { display: grid; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.case-side h4 { margin: 0 0 6px; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.shot { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.shot.wide { grid-column: 1 / -1; }
+.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.shot figcaption { font-size: .9rem; color: var(--muted); }
+.note { margin: 18px 0 0; font-size: .85rem; color: var(--muted); font-family: var(--f-mono); }
+@media (max-width: 760px) {
+  .case, .shots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .domain, header.top a { transition: color .15s, border-color .15s; }
+}
+
+/* Titolo hero: nuovo abbinamento di font */
+.hero h1, .bento .name { font-family: "Sora", var(--f-display); font-weight: 700; letter-spacing: -.04em; }
+.hero h1 span, .bento .name span { display: inline-block; margin-top: .14em; font-family: "Sora", var(--f-display); font-style: normal; font-weight: 300; font-size: .62em; line-height: 1.15; letter-spacing: -.03em; color: var(--muted); }
+img.mark { border-radius: 10px; object-fit: contain; }
+
+/* Pulsante cambio stile */
+.style-toggle {
+  font: 600 .8rem var(--f-mono); letter-spacing: .02em; cursor: pointer;
+  padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.style-toggle:hover { border-color: var(--ink); }
+.style-toggle:focus-visible, .bento .btn:focus-visible, .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.style-toggle i { width: 14px; height: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.style-toggle i::before, .style-toggle i::after { content: ""; background: currentColor; border-radius: 2px; }
+.top-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.wrap { max-width: 1160px; }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; padding-block: 36px 56px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--ink); text-decoration: none; margin: 0;
+}
+.tile h3 { font-size: 1.2rem; font-weight: 700; }
+.tile p { margin: 0; color: var(--muted); font-size: .95rem; }
+.t-wide { grid-column: span 2; }
+.t-full { grid-column: 1 / -1; }
+.b-label { grid-column: 1 / -1; font-size: .8rem; font-family: var(--f-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 -4px 4px; }
+.t-intro { grid-column: span 2; grid-row: span 2; justify-content: space-between; padding: 30px; gap: 18px; }
+.t-intro .name { font-size: clamp(2.3rem, 4.4vw, 3.4rem); line-height: 1; }
+.t-intro p { font-size: 1.05rem; color: var(--ink); max-width: 32em; }
+.t-intro .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.t-photo { grid-row: span 2; padding: 0; overflow: hidden; }
+.t-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; display: block; }
+.t-stat { justify-content: flex-end; }
+.t-stat b { font: 700 3rem/1 "Sora", var(--f-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.t-stat span { color: var(--muted); font-size: .95rem; }
+.t-accent { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.t-accent span { color: var(--bg); opacity: .75; }
+.t-proj { transition: transform .2s, border-color .2s; }
+.t-proj:hover { border-color: var(--ink); }
+.t-proj .mark { width: 48px; height: 48px; border-radius: 12px; }
+.t-proj .domain { margin-top: auto; }
+.t-case { padding: 0; overflow: hidden; gap: 0; }
+.t-case img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); }
+.t-case > div { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex: 1; }
+.t-case .btn { margin-top: auto; cursor: pointer; }
+.t-case { grid-row: span 2; }
+.t-case.t-wide img { aspect-ratio: 16 / 10; }
+.mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .95rem; }
+.mini li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; }
+.mini time { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); padding-top: 2px; }
+.mini.plain li { display: block; color: var(--muted); }
+.t-contact { background: var(--accent-soft); border-color: transparent; padding: 34px; gap: 18px; }
+.t-contact h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; max-width: 18em; }
+.t-contact .links { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) { .t-proj:hover { transform: translateY(-2px); } }
+@media (max-width: 960px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-photo { grid-row: span 1; aspect-ratio: 1; }
+  .t-accent { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .bento { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; }
+  .t-wide, .t-intro, .t-full, .t-accent { grid-column: auto; }
+  .t-case, .t-photo { grid-row: auto; }
+  .t-intro { grid-row: auto; padding: 24px; }
+  .t-photo { aspect-ratio: 4 / 3; }
+  .mini li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* Correzione: un elemento hidden resta nascosto anche se ha display grid */
+[hidden] { display: none !important; }
+
+/* Progetti cliccabili e scheda in overlay */
+[data-project] { cursor: pointer; }
+.project { transition: border-color .2s; }
+.project:hover { border-color: var(--ink); }
+.project .more { font: 600 .85rem var(--f-body); color: var(--accent); text-decoration: none; margin-top: 2px; }
+.project .more:hover { text-decoration: underline; }
+.project.featured .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; align-self: center; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); }
+.pdlg { padding: 0; border: 0; border-radius: 20px; width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(10, 14, 24, .35); }
+.pdlg::backdrop { background: rgba(10, 14, 24, .55); backdrop-filter: blur(3px); }
+.pdlg-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--bg); }
+.pdlg-body { padding: 24px 26px 26px; display: grid; gap: 14px; }
+.pdlg-body .p-top h3 { font-size: 1.5rem; }
+.pdlg-body p { margin: 0; }
+.pdlg-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.pdlg-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.pdlg-close:hover { border-color: var(--ink); }
+@media (max-width: 760px) { .project.featured .shot { min-height: 0; height: auto; aspect-ratio: 16 / 10; } .pdlg-body { padding: 20px; } }
+
+/* Su di me */
+.hl { font-weight: 600; color: var(--ink); background: linear-gradient(transparent 58%, var(--accent-soft) 58%); padding: 0 .08em; }
+.about-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; font-size: 1.08rem; line-height: 1.6; margin-bottom: 28px; }
+.about-intro p { margin: 0; }
+.about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.about-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.about-card h3, .t-about-card h3 { font-size: 1.15rem; font-weight: 700; }
+.about-card > p { margin: 0; color: var(--muted); }
+.about-card .hl, .t-about-card .hl { color: var(--ink); }
+.ai-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ai-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+.ai-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ai-list span { color: var(--muted); font-size: .88rem; text-align: right; }
+.side-note { margin: 0; font-size: .92rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; }
+#su-di-me > .more, .t-about .more { font: 600 .9rem var(--f-body); color: var(--accent); text-decoration: none; }
+#su-di-me > .more:hover, .t-about .more:hover { text-decoration: underline; }
+.t-about { grid-column: span 2; justify-content: flex-start; gap: 14px; font-size: 1.02rem; }
+.t-about .more { margin-top: auto; }
+.t-about p { color: var(--ink); line-height: 1.55; }
+.t-about-card .tags { margin-top: auto; }
+@media (max-width: 760px) { .about-intro, .about-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .t-about { grid-column: auto; } }
+
+/* Foto nascosta fino al passaggio del mouse */
+.reveal { position: relative; overflow: hidden; cursor: pointer; }
+.reveal::after { content: "photo"; position: absolute; inset: 0; display: grid; place-items: center; background: #000; color: #fff; font: 500 .95rem var(--f-mono); letter-spacing: .12em; transition: opacity .35s ease; border-radius: inherit; }
+.reveal:hover::after, .reveal:focus-visible::after, .reveal.is-revealed::after { opacity: 0; }
+.reveal:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portrait-wrap { border-radius: 18px; align-self: center; }
+.portrait-wrap .portrait { display: block; border: 0; }
+@media (max-width: 760px) {
+  .portrait-wrap { order: -1; width: 8.5rem; border-radius: 50%; }
+  .portrait-wrap .portrait { width: 100%; }
+}
+
+/* Casi di studio come schede compatte */
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: border-color .2s; }
+.case-card:hover { border-color: var(--ink); }
+.case-thumb { width: 100%; height: 150px; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid var(--line); }
+.case-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; flex: 1; }
+.case-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+.case-card-body p { margin: 0; color: var(--muted); font-size: .95rem; }
+.case-card .more { margin-top: auto; padding: 8px 0 0; background: none; border: 0; cursor: pointer; font: 600 .85rem var(--f-body); color: var(--accent); }
+.case-card .more:hover { text-decoration: underline; }
+[data-detail] { cursor: pointer; }
+.bento .t-case { grid-row: auto; }
+.bento .t-case img, .bento .t-case.t-wide img { aspect-ratio: auto; height: 140px; object-position: top left; }
+@media (max-width: 960px) { .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .case-grid { grid-template-columns: minmax(0, 1fr); } .case-thumb, .bento .t-case img, .bento .t-case.t-wide img { height: 130px; } }
+
+/* Esperienze cliccabili (bento) */
+.exp-btn { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 7px 10px; margin: -7px -10px; border-radius: 10px; cursor: pointer; color: var(--ink); font-size: .95rem; }
+.exp-btn:hover { background: var(--bg); }
+.exp-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.exp-btn i { font-style: normal; color: var(--muted); font-size: 1.2rem; line-height: 1; }
+.t-exp .mini { gap: 14px; }
+.t-exp .mini li { display: block; }
+
+/* Overlay dettaglio */
+.ddlg { width: min(820px, calc(100vw - 32px)); }
+.ddlg-body { display: grid; }
+.d-hero { margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.d-hero img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: contain; background: var(--bg); }
+.d-hero figcaption { padding: 10px 26px; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); }
+.d-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px 26px 0; }
+.d-thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: var(--bg); }
+.d-thumb img { display: block; width: 100%; height: 70px; object-fit: cover; object-position: top left; }
+.d-thumb.is-on { border-color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ddlg-text { padding: 22px 26px 26px; display: grid; gap: 14px; }
+.ddlg-text .d-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; margin-top: -6px; }
+.ddlg-text .d-tag { margin: -6px 0 0; color: var(--muted); }
+.ddlg-text .case-text { gap: 16px; }
+.d-tools h4 { margin: 0 0 8px; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.d-role { display: grid; gap: 4px; }
+.d-role + .d-role { border-top: 1px solid var(--line); padding-top: 16px; }
+.d-role time { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); }
+.d-role h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
+.d-role .org { color: var(--muted); }
+.d-role p { margin: 6px 0 0; }
+.d-role .feat { margin-top: 8px; }
+.ddlg:has(.d-role) { width: min(640px, calc(100vw - 32px)); }
+.ddlg:has(.d-role) .ddlg-text { padding-top: 28px; padding-right: 64px; }
+@media (max-width: 600px) {
+  .pdlg { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 16px; }
+  .ddlg-text, .pdlg-body { padding: 18px; }
+  .d-thumbs { padding: 12px 18px 0; gap: 8px; }
+  .d-thumb img { height: 54px; }
+  .d-hero figcaption { padding: 8px 18px; }
+  .exp-btn { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+  .exp-btn time { grid-column: 1; }
+  .exp-btn span { grid-column: 1; }
+  .exp-btn i { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+
+/* Pulsante torna su */
+.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 24px rgba(10, 14, 24, .25); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { transform: translateY(-2px); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[data-b], section[id] { scroll-margin-top: 16px; }
+@media (max-width: 600px) {
+  header.top nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; max-width: 100%; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+  header.top nav::-webkit-scrollbar { display: none; }
+  .top-right { min-width: 0; max-width: 100%; }
+  .to-top { right: 14px; bottom: 14px; width: 42px; height: 42px; } }
+/* Selettore lingua */
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 .8rem var(--f-mono); overflow: hidden; }
+.lang-switch > * { padding: 7px 10px; line-height: 1; }
+header.top .lang-switch a { color: var(--muted); }
+header.top .lang-switch a:hover { color: var(--ink); background: var(--bg); }
+.lang-switch [aria-current] { background: var(--ink); color: var(--bg); }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+  <header class="top">
+    <span>edoardo parenti</span>
+    <div class="top-right">
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#case-studies">case studies</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><a href="../" hreflang="it" lang="it" title="Versione italiana">IT</a><span aria-current="page" title="English version">EN</span></div>
+    <button class="style-toggle" id="style-toggle" type="button" aria-pressed="true"><i aria-hidden="true"></i><span>Classic style</span></button>
+    </div>
+  </header>
+
+  <main id="view-classic" hidden>
+  <div class="hero">
+   <div class="hero-text">
+    <span class="eyebrow">Digital Product Developer · AI &amp; No-Code Solutions</span>
+    <h1>Edoardo Parenti</h1>
+    <p class="lead">Web designer and no-code/low-code developer based in Milan. I design interfaces, internal apps and digital marketing strategies, and I build and launch web products such as TweakBlock, EnoList and Firmadocumenti. I cover the whole cycle, from design and data to payments and automations.</p>
+    <ul class="facts" aria-label="At a glance">
+      <li><b>10+</b>years on the web</li>
+      <li><b>5+</b>products and projects live</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/parenti-edoardo" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+   </div>
+   <div class="portrait-wrap reveal" tabindex="0"><img class="portrait" src="../foto-edoardo.jpg" alt="Portrait of Edoardo Parenti" width="640" height="640"></div>
+  </div>
+
+  <section id="about" aria-labelledby="h-about">
+    <div class="sec-head">
+      <h2 id="h-about">About me</h2>
+      <p>Digital Product Developer · AI &amp; No-Code Solutions</p>
+    </div>
+    <div class="about-intro">
+      <p>I'm a Digital Product Developer based in Milan. I combine <strong class="hl">UI/UX design</strong>, <strong class="hl">no-code/low-code</strong> development and <strong class="hl">vibe coding</strong>, <strong class="hl">digital marketing</strong> and <strong class="hl">data analysis</strong> to design interfaces, business web apps and custom tools that simplify internal processes.</p>
+      <p>Alongside design, I bring an analytical, hands-on side: marketing strategy, <strong class="hl">lead generation</strong>, <strong class="hl">web scraping</strong>, data analysis and custom interfaces for <strong class="hl">Power BI</strong>. I work with large datasets, such as sales catalogues of around <strong class="hl">30,000 items</strong>, taking care of their structure, processing and visualisation.</p>
+    </div>
+    <div class="about-grid">
+      <article class="about-card about-ai">
+        <h3>Artificial intelligence</h3>
+        <p>I use AI every day and have been teaching myself since the first versions of ChatGPT, through constant experimenting, testing and refining. Today I design interfaces and applications built on the <strong class="hl">OpenAI API</strong>.</p>
+        <ul class="ai-list"><li><b>Claude</b><span>development and reasoning</span></li><li><b>DeepSeek</b><span>quick, simple tasks</span></li><li><b>Gemini</b><span>image generation</span></li><li><b>ElevenLabs · Luma AI</b><span>audio and video</span></li></ul>
+      </article>
+      <article class="about-card about-dev">
+        <h3>Development and platforms</h3>
+        <p>Working knowledge of <strong class="hl">HTML, CSS, JavaScript, Java, Python and React</strong>, which I use to customise interfaces, prototype and build digital solutions. I know the fundamentals of <strong class="hl">cybersecurity</strong>: security, access management and data protection.</p>
+        <div class="tags"><span class="chip">Base44</span><span class="chip">Lovable</span><span class="chip">Banani</span><span class="chip">Figma</span><span class="chip">Visual Studio Code</span><span class="chip">CodePen</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Cloudflare</span></div>
+      </article>
+      <article class="about-card about-mkt">
+        <h3>Email marketing and automation</h3>
+        <p>I handle email marketing end to end: domain registration, <strong class="hl">DNS records</strong>, <strong class="hl">sender authentication</strong> and platform setup, through to campaigns, <strong class="hl">automations</strong>, lead generation and prospecting.</p>
+        <div class="tags"><span class="chip">Brevo</span><span class="chip">GetResponse</span><span class="chip">Mailchimp</span><span class="chip">Snov.io</span></div>
+      </article>
+      <article class="about-card about-app">
+        <h3>My approach</h3>
+        <p>I take projects <strong class="hl">end to end</strong>: from the problem and the requirements to the choice of technology, from UX/UI design to data architecture, through to development, integrations, payments and automations. The goal is to turn a real need into a tool that works, with practical, scalable and sustainable solutions.</p>
+        <p class="side-note">On the side I launch my own products, such as TweakBlock, EnoList, Firmadocumenti and a math formula formatter: my lab for trying out technologies and validating ideas.</p>
+      </article>
+    </div>
+    <a class="more" href="https://parentiedoardo.github.io/toolhub/" target="_blank" rel="noopener">All the tools I use are collected in my ToolHub <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section id="projects" aria-labelledby="h-progetti">
+    <div class="sec-head">
+      <h2 id="h-progetti">Projects</h2>
+      <p>Products that are live and in use, each one built and maintained by me.</p>
+    </div>
+
+    <div class="projects">
+
+      <article class="project featured" data-project="tweakblock">
+        <div class="p-body">
+          <div class="p-top">
+            <img class="mark" src="../img/logos/tweakblock.svg" alt="" width="40" height="40">
+            <div>
+              <h3>TweakBlock</h3>
+              <span class="domain">tweakblock.com</span>
+            </div>
+          </div>
+          <p>Born from a real need: while building web apps in Glide, I had to write, compare and check the code of the Rich Text component. I built an online editor and, project after project, turned it into a complete tool for anyone building apps with Glide.</p>
+          <ul class="feat">
+            <li>Code validation and script detection</li>
+            <li>Inline CSS, removal of empty lines and spaces, automatic indentation</li>
+            <li>Emulator of the Glide editor's structure</li>
+            <li>Library of ready-made components and storage for custom code</li>
+          </ul>
+          <div class="meta"><span class="chip">No-code</span><span class="chip">Glide</span><span class="chip">Developer tool</span></div>
+          <a class="more" href="https://tweakblock.com/" data-project="tweakblock">Open details <span aria-hidden="true">→</span></a>
+        </div>
+        <img class="shot" src="../img/siti/tweakblock.jpg" alt="TweakBlock home page" width="1440" height="900" loading="lazy">
+      </article>
+
+      <article class="project" data-project="enolist">
+          <div class="p-top">
+            <img class="mark" src="../img/logos/enolist.svg" alt="" width="40" height="40">
+            <div>
+              <h3>EnoList</h3>
+              <span class="domain">enolist.com</span>
+            </div>
+          </div>
+          <p>QR code digital menu for bars, restaurants and wine bars. Owners update prices and availability from their phone and guests see the changes instantly, with nothing to reprint and no app to install.</p>
+          <ul class="feat">
+            <li>Menu import from a photo or PDF</li>
+            <li>One QR per table, 10 menu styles, filter for the 14 EU allergens</li>
+            <li>Automatic translation into 6 languages, daily specials and happy hour</li>
+            <li>Bookings, staff shifts and QR analytics</li>
+          </ul>
+          <div class="meta"><span class="chip">B2B SaaS</span><span class="chip">Hospitality</span><span class="chip">Multilingual</span></div>
+          <a class="more" href="https://enolist.com/" data-project="enolist">Open details <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" data-project="firmadocumenti">
+          <div class="p-top">
+            <img class="mark" src="../img/logos/firmadocumenti.svg" alt="" width="40" height="40">
+            <div>
+              <h3>Firmadocumenti</h3>
+              <span class="domain">firmadocumenti.app</span>
+            </div>
+          </div>
+          <p>Sign PDFs right in the browser: the document is processed locally and never leaves the device. Built for individuals and small businesses signing quotes and contracts.</p>
+          <ul class="feat">
+            <li>Typed, drawn or uploaded signatures, plus date and text fields</li>
+            <li>Multi-page documents, optimised for touch</li>
+            <li>Online payments integrated with Stripe</li>
+          </ul>
+          <div class="meta"><span class="chip">Privacy by design</span><span class="chip">Stripe</span></div>
+          <a class="more" href="https://firmadocumenti.app/" data-project="firmadocumenti">Open details <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" data-project="toolhub">
+          <div class="p-top">
+            <img class="mark" src="../img/logos/toolhub.svg" alt="" width="40" height="40">
+            <div>
+              <h3>ToolHub</h3>
+              <span class="domain">parentiedoardo.github.io/toolhub</span>
+            </div>
+          </div>
+          <p>A personal launcher that groups by category the digital tools I use every day, with in-browser saving and sync to the repository.</p>
+          <div class="meta"><span class="chip">GitHub Pages</span><span class="chip plain">Personal use</span></div>
+          <a class="more" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub">Open details <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="project" data-project="splitview">
+          <div class="p-top">
+            <img class="mark" src="../img/logos/splitview.svg" alt="" width="40" height="40">
+            <div>
+              <h3>SplitView</h3>
+              <span class="domain">parentiedoardo.github.io/splitview</span>
+            </div>
+          </div>
+          <p>Generates a Windows or macOS script that opens real Chrome windows arranged in a grid across one or two monitors, with a preview and exportable presets.</p>
+          <div class="meta"><span class="chip">Productivity</span><span class="chip plain">Personal use</span></div>
+          <a class="more" href="https://parentiedoardo.github.io/splitview/" data-project="splitview">Open details <span aria-hidden="true">→</span></a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="case-studies" aria-labelledby="h-casi">
+    <div class="sec-head">
+      <h2 id="h-casi">Case studies</h2>
+      <p>Internal no-code web apps I designed and built in Glide for a B2B industrial company with branches in several countries.</p>
+    </div>
+
+    <div class="case-grid">
+    <article class="case-card" id="competitor-analysis" data-detail="case-analisi-concorrenza">
+      <img class="case-thumb" src="../img/analisi-concorrenza-1-analisi.jpg" alt="" width="1440" height="905" loading="lazy">
+      <div class="case-card-body">
+        <span class="eyebrow">Sales</span>
+        <h3>Competitor Analysis</h3>
+        <p>Competitor prices in the sales team's pocket.</p>
+        <button class="more" type="button" data-detail="case-analisi-concorrenza">Open the case <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+    <article class="case-card" id="projects-management" data-detail="case-projects-management">
+      <img class="case-thumb" src="../img/projects-1-dashboard.jpg" alt="" width="1440" height="1371" loading="lazy">
+      <div class="case-card-body">
+        <span class="eyebrow">International sales</span>
+        <h3>Projects Management</h3>
+        <p>Every customer project, from every branch, in one place.</p>
+        <button class="more" type="button" data-detail="case-projects-management">Open the case <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+    <article class="case-card" id="marketing-hub" data-detail="case-marketing-hub">
+      <img class="case-thumb" src="../img/marketing-hub-2-proposte.jpg" alt="" width="1440" height="938" loading="lazy">
+      <div class="case-card-body">
+        <span class="eyebrow">Marketing</span>
+        <h3>Marketing Hub</h3>
+        <p>One communication plan for headquarters and every branch.</p>
+        <button class="more" type="button" data-detail="case-marketing-hub">Open the case <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+    </div>
+
+    <p class="note">Screens have been rebuilt with new colours and sample data: companies, products, codes, prices and people are not real. The interfaces are shown in their original language, Italian.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="h-competenze">
+    <div class="sec-head">
+      <h2 id="h-competenze">Skills</h2>
+      <p>From my CV and my ToolHub: the tools I actually use.</p>
+    </div>
+    <div class="skills">
+      <div>
+        <h3>Design and UI/UX</h3>
+        <p>Interfaces for websites, B2B e-commerce and apps.</p>
+        <div class="tags"><span class="chip plain">Figma</span><span class="chip plain">Adobe Creative Suite</span><span class="chip plain">Banani</span><span class="chip plain">Lucidchart</span><span class="chip plain">Canva</span><span class="chip plain">WordPress</span></div>
+      </div>
+      <div>
+        <h3>No-code and automation</h3>
+        <p>Apps and workflows that take manual work out of processes.</p>
+        <div class="tags"><span class="chip plain">Glide</span><span class="chip plain">PWA</span><span class="chip plain">Zapier</span><span class="chip plain">Make</span><span class="chip plain">Base44</span><span class="chip plain">Lovable</span></div>
+      </div>
+      <div>
+        <h3>Marketing and data</h3>
+        <p>Campaigns, analysis and data-driven decisions.</p>
+        <div class="tags"><span class="chip plain">Power BI</span><span class="chip plain">Google Analytics</span><span class="chip plain">Google Ads</span><span class="chip plain">Keyword Planner</span><span class="chip plain">Hotjar</span><span class="chip plain">Mailchimp</span><span class="chip plain">Brevo</span><span class="chip plain">GetResponse</span><span class="chip plain">Snov.io</span></div>
+      </div>
+      <div>
+        <h3>Development and product</h3>
+        <p>Web apps in production, with payments and email.</p>
+        <div class="tags"><span class="chip plain">HTML/CSS/JS</span><span class="chip plain">React</span><span class="chip plain">Python</span><span class="chip plain">Java + MySQL</span><span class="chip plain">VS Code</span><span class="chip plain">CodePen</span><span class="chip plain">GitHub</span><span class="chip plain">Vercel</span><span class="chip plain">Cloudflare</span><span class="chip plain">Stripe</span><span class="chip plain">Resend</span></div>
+      </div>
+      <div>
+        <h3>AI</h3>
+        <p>In business strategy and inside products.</p>
+        <div class="tags"><span class="chip plain">Claude</span><span class="chip plain">OpenAI API</span><span class="chip plain">ChatGPT</span><span class="chip plain">DeepSeek</span><span class="chip plain">Gemini</span><span class="chip plain">Midjourney</span><span class="chip plain">ElevenLabs</span><span class="chip plain">Luma AI</span><span class="chip plain">Runway</span></div>
+      </div>
+      <div>
+        <h3>3D and engineering design</h3>
+        <p>From technical drawings to photorealistic renders.</p>
+        <div class="tags"><span class="chip plain">AutoCAD 2D</span><span class="chip plain">SolidWorks</span><span class="chip plain">KeyShot</span><span class="chip plain">Twinmotion</span><span class="chip plain">3D printing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-esperienza">
+    <div class="sec-head">
+      <h2 id="h-esperienza">Experience</h2>
+      <p>From technical drawing to the web, marketing and no-code.</p>
+    </div>
+    <div class="timeline">
+      <div class="role">
+        <time>12/2022 – present</time>
+        <div>
+          <h3>Web Designer, Marketing Lead Italy and No-Code Developer</h3>
+          <div class="org">SIT S.p.A. · Milan</div>
+          <ul class="feat">
+            <li>Built 5 no-code Progressive Web Apps to streamline internal business processes</li>
+            <li>UI/UX design of the B2B e-commerce site, with around 30,000 products</li>
+            <li>Global digital marketing for 10 branches and Italian data analysis with Power BI</li>
+            <li>Project management of the customer satisfaction benchmark</li>
+            <li>Brought AI into the company strategy and augmented reality into marketing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <time>2026 – present</time>
+        <div>
+          <h3>Founder and Developer</h3>
+          <div class="org">EnoList, Firmadocumenti, TweakBlock</div>
+          <p>Ideation, development, launch and management of digital products.</p>
+        </div>
+      </div>
+      <div class="role">
+        <time>07/2019 – present</time>
+        <div>
+          <h3>Co-founder and Project Manager</h3>
+          <div class="org">Customeasy S.r.l.S. · web agency, Melegnano</div>
+          <p>Started a small web agency from scratch: leading the team, finding clients and partners, digital marketing campaigns, data analysis and strategy.</p>
+        </div>
+      </div>
+      <div class="role">
+        <time>06/2018 – present</time>
+        <div>
+          <h3>IT Consultant</h3>
+          <div class="org">Freelance</div>
+          <p>Strategic consulting for businesses, integration of tools and technologies, website development, social campaigns, email marketing, graphic design and 3D product renders.</p>
+        </div>
+      </div>
+      <div class="role">
+        <time>06/2016 – 07/2020</time>
+        <div>
+          <h3>Technical Support and Web Designer</h3>
+          <div class="org">Beginning S.r.l.</div>
+          <p>Web design, marketing activities and photorealistic renders.</p>
+        </div>
+      </div>
+      <div class="role">
+        <time>06/2012 – 05/2016</time>
+        <div>
+          <h3>Technical Designer</h3>
+          <div class="org">I.T.I.D. S.r.l.</div>
+          <p>Design of industrial air-conditioning systems (HVAC).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="h-formazione">
+    <div class="sec-head">
+      <h2 id="h-formazione">Education and languages</h2>
+    </div>
+    <div class="edu">
+      <div class="timeline">
+        <div class="role">
+          <time>Glide</time>
+          <div><h3>Glide Certification, levels 1 and 2</h3><div class="org">No-code app development</div></div>
+        </div>
+        <div class="role">
+          <time>02 – 06/2017</time>
+          <div><h3>Java and MySQL programming</h3><div class="org">ANT Milano · Java basic 240 h and intermediate 200 h</div></div>
+        </div>
+        <div class="role">
+          <time>10/2015 – 01/2016</time>
+          <div><h3>Advanced English course, C1 level</h3><div class="org">EC English Language Centres · London</div></div>
+        </div>
+        <div class="role">
+          <time>Diploma</time>
+          <div><h3>Technical high school diploma in Mechanical Engineering</h3><div class="org">I.I.S. G. Giorgi · Milan</div></div>
+        </div>
+      </div>
+      <aside class="langs" aria-label="Languages">
+        <h4>Languages</h4>
+        <div class="price"><span>Italian</span><span>native</span></div>
+        <div class="price"><span>English</span><span>C1</span></div>
+        <div class="price"><span>Spanish</span><span>good</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="other" aria-labelledby="h-altro">
+    <div class="sec-head">
+      <h2 id="h-altro">Other projects</h2>
+      <p>Experiments driven by curiosity, outside my day-to-day work.</p>
+    </div>
+    <ul class="side-projects">
+      <li><h3>Industrial patent</h3><p>Italian patent application for an industrial invention, with prototypes made by 3D printing.</p></li>
+      <li><h3>Real and Virtual</h3><p>A cryptocurrency built from scratch, still tradable on PancakeSwap and listed on BscScan.</p></li>
+      <li><h3>Hydroponic controller</h3><p>Concept for a control unit to manage hydroponic growing systems.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contatti">
+    <h2 id="h-contatti">Looking for someone who brings together design, no-code and marketing? Let's talk.</h2>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/parenti-edoardo" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="mailto:parentiedoardo@gmail.com">parentiedoardo@gmail.com</a>
+      <a class="btn" href="https://github.com/parentiedoardo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  </main>
+
+  <main id="view-bento" class="bento" aria-label="Portfolio in bento style">
+    <article class="tile t-intro">
+      <span class="eyebrow">Digital Product Developer · AI &amp; No-Code Solutions</span>
+      <h1 class="name">Edoardo Parenti</h1>
+      <p>Web designer and no-code/low-code developer based in Milan. I design interfaces, internal apps and digital marketing strategies, and I build and launch web products such as TweakBlock, EnoList and Firmadocumenti. I cover the whole cycle, from design and data to payments and automations.</p>
+      <div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/parenti-edoardo" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:parentiedoardo@gmail.com">Email me</a></div>
+    </article>
+    <figure class="tile t-photo reveal" tabindex="0"><img src="../foto-edoardo.jpg" alt="Portrait of Edoardo Parenti" width="640" height="640"></figure>
+    <article class="tile t-stat"><b>10+</b><span>years on the web</span></article>
+    <article class="tile t-stat t-accent"><b>5+</b><span>products and projects live</span></article>
+
+    <h2 class="b-label" data-b="about">About me</h2>
+    <article class="tile t-wide t-about">
+      <p>I'm a Digital Product Developer based in Milan. I combine <strong class="hl">UI/UX design</strong>, <strong class="hl">no-code/low-code</strong> development and <strong class="hl">vibe coding</strong>, <strong class="hl">digital marketing</strong> and <strong class="hl">data analysis</strong> to design interfaces, business web apps and custom tools that simplify internal processes.</p>
+      <p>Alongside design, I bring an analytical, hands-on side: marketing strategy, <strong class="hl">lead generation</strong>, <strong class="hl">web scraping</strong>, data analysis and custom interfaces for <strong class="hl">Power BI</strong>. I work with large datasets, such as sales catalogues of around <strong class="hl">30,000 items</strong>, taking care of their structure, processing and visualisation.</p>
+      <a class="more" href="https://parentiedoardo.github.io/toolhub/" target="_blank" rel="noopener">All the tools I use are collected in my ToolHub <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="tile t-about-card about-ai">
+      <h3>Artificial intelligence</h3>
+      <p>I use AI every day and have been teaching myself since the first versions of ChatGPT, through constant experimenting, testing and refining. Today I design interfaces and applications built on the <strong class="hl">OpenAI API</strong>.</p>
+      <ul class="ai-list"><li><b>Claude</b><span>development and reasoning</span></li><li><b>DeepSeek</b><span>quick, simple tasks</span></li><li><b>Gemini</b><span>image generation</span></li><li><b>ElevenLabs · Luma AI</b><span>audio and video</span></li></ul>
+    </article>
+    <article class="tile t-about-card about-mkt">
+      <h3>Email marketing and automation</h3>
+      <p>I handle email marketing end to end: domain registration, <strong class="hl">DNS records</strong>, <strong class="hl">sender authentication</strong> and platform setup, through to campaigns, <strong class="hl">automations</strong>, lead generation and prospecting.</p>
+      <div class="tags"><span class="chip">Brevo</span><span class="chip">GetResponse</span><span class="chip">Mailchimp</span><span class="chip">Snov.io</span></div>
+    </article>
+    <article class="tile t-about-card about-dev t-wide">
+      <h3>Development and platforms</h3>
+      <p>Working knowledge of <strong class="hl">HTML, CSS, JavaScript, Java, Python and React</strong>, which I use to customise interfaces, prototype and build digital solutions. I know the fundamentals of <strong class="hl">cybersecurity</strong>: security, access management and data protection.</p>
+      <div class="tags"><span class="chip">Base44</span><span class="chip">Lovable</span><span class="chip">Banani</span><span class="chip">Figma</span><span class="chip">Visual Studio Code</span><span class="chip">CodePen</span><span class="chip">GitHub</span><span class="chip">Vercel</span><span class="chip">Cloudflare</span></div>
+    </article>
+    <article class="tile t-about-card about-app t-wide">
+      <h3>My approach</h3>
+      <p>I take projects <strong class="hl">end to end</strong>: from the problem and the requirements to the choice of technology, from UX/UI design to data architecture, through to development, integrations, payments and automations. The goal is to turn a real need into a tool that works, with practical, scalable and sustainable solutions.</p>
+      <p class="side-note">On the side I launch my own products, such as TweakBlock, EnoList, Firmadocumenti and a math formula formatter: my lab for trying out technologies and validating ideas.</p>
+    </article>
+
+    <h2 class="b-label" data-b="projects">Projects</h2>
+    <a class="tile t-proj t-wide" href="https://tweakblock.com/" data-project="tweakblock">
+      <img class="mark" src="../img/logos/tweakblock.svg" alt="" width="48" height="48">
+      <h3>TweakBlock</h3><p>Online editor to write, validate and optimise Rich Text code for Glide apps, with a library of ready-made components.</p><span class="domain">Open details →</span></a>
+    <a class="tile t-proj" href="https://enolist.com/" data-project="enolist">
+      <img class="mark" src="../img/logos/enolist.svg" alt="" width="48" height="48">
+      <h3>EnoList</h3><p>QR code digital menu for bars, restaurants and wine bars: updated from a phone, in 6 languages.</p><span class="domain">Open details →</span></a>
+    <a class="tile t-proj" href="https://firmadocumenti.app/" data-project="firmadocumenti">
+      <img class="mark" src="../img/logos/firmadocumenti.svg" alt="" width="48" height="48">
+      <h3>Firmadocumenti</h3><p>Sign PDFs in the browser, without uploading the document to a server.</p><span class="domain">Open details →</span></a>
+    <a class="tile t-proj t-wide" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub">
+      <img class="mark" src="../img/logos/toolhub.svg" alt="" width="48" height="48">
+      <h3>ToolHub</h3><p>The launcher with the digital tools I use every day.</p><span class="domain">Open details →</span></a>
+    <a class="tile t-proj t-wide" href="https://parentiedoardo.github.io/splitview/" data-project="splitview">
+      <img class="mark" src="../img/logos/splitview.svg" alt="" width="48" height="48">
+      <h3>SplitView</h3><p>Chrome windows arranged in a grid across one or two monitors.</p><span class="domain">Open details →</span></a>
+
+    <h2 class="b-label" data-b="case-studies">Case studies</h2>
+    <article class="tile t-case t-wide" data-detail="case-analisi-concorrenza">
+      <img src="../img/analisi-concorrenza-1-analisi.jpg" alt="Screen of the Competitor Analysis app" width="1440" height="905" loading="lazy">
+      <div><span class="eyebrow">Sales</span><h3>Competitor Analysis</h3><p>Competitor prices in the sales team's pocket, with margins calculated automatically.</p><button class="btn" type="button" data-detail="case-analisi-concorrenza">Read the case</button></div>
+    </article>
+    <article class="tile t-case" data-detail="case-projects-management">
+      <img src="../img/projects-1-dashboard.jpg" alt="Screen of the Projects Management app" width="1440" height="1371" loading="lazy">
+      <div><span class="eyebrow">International sales</span><h3>Projects Management</h3><p>Every branch's projects in one place.</p><button class="btn" type="button" data-detail="case-projects-management">Read the case</button></div>
+    </article>
+    <article class="tile t-case" data-detail="case-marketing-hub">
+      <img src="../img/marketing-hub-2-proposte.jpg" alt="Screen of the Marketing Hub app" width="1440" height="938" loading="lazy">
+      <div><span class="eyebrow">Marketing</span><h3>Marketing Hub</h3><p>One LinkedIn plan for headquarters and branches, with ideas from AI.</p><button class="btn" type="button" data-detail="case-marketing-hub">Read the case</button></div>
+    </article>
+
+    <h2 class="b-label">Profile</h2>
+    <article class="tile t-wide t-skills" data-b="skills">
+      <h3>Skills</h3>
+      <div class="tags"><span class="chip plain">Figma</span><span class="chip plain">UI/UX</span><span class="chip plain">Glide</span><span class="chip plain">PWA</span><span class="chip plain">Zapier</span><span class="chip plain">Make</span><span class="chip plain">Power BI</span><span class="chip plain">Google Analytics</span><span class="chip plain">Google Ads</span><span class="chip plain">HTML/CSS/JS</span><span class="chip plain">WordPress</span><span class="chip plain">Stripe</span><span class="chip plain">Vercel</span><span class="chip plain">Claude</span><span class="chip plain">ChatGPT</span><span class="chip plain">Base44</span><span class="chip plain">Lovable</span><span class="chip plain">Brevo</span><span class="chip plain">Python</span><span class="chip plain">React</span><span class="chip plain">AutoCAD</span><span class="chip plain">SolidWorks</span><span class="chip plain">KeyShot</span></div>
+    </article>
+    <article class="tile t-wide t-exp" data-b="experience">
+      <h3>Experience</h3>
+      <ul class="mini">
+        <li><button class="exp-btn" type="button" data-detail="exp-0"><time>2022 – present</time><span><b>Web Designer and No-Code Developer</b> · SIT S.p.A.</span><i aria-hidden="true">›</i></button></li>
+        <li><button class="exp-btn" type="button" data-detail="exp-1"><time>2026 – present</time><span><b>Founder</b> · EnoList, Firmadocumenti, TweakBlock</span><i aria-hidden="true">›</i></button></li>
+        <li><button class="exp-btn" type="button" data-detail="exp-2"><time>2019 – present</time><span><b>Co-founder and Project Manager</b> · Customeasy</span><i aria-hidden="true">›</i></button></li>
+        <li><button class="exp-btn" type="button" data-detail="exp-3"><time>2018 – present</time><span><b>IT Consultant</b> · Freelance</span><i aria-hidden="true">›</i></button></li>
+        <li><button class="exp-btn" type="button" data-detail="exp-4"><time>2012 – 2020</time><span><b>Web design and technical design</b> · Beginning, I.T.I.D.</span><i aria-hidden="true">›</i></button></li>
+      </ul>
+    </article>
+    <article class="tile t-edu" data-b="education">
+      <h3>Education</h3>
+      <ul class="mini plain"><li>Glide Certification, levels 1 and 2</li><li>Java and MySQL, 440 hours · ANT Milano</li><li>Technical diploma in Mechanical Engineering</li></ul>
+    </article>
+    <article class="tile t-lang">
+      <h3>Languages</h3>
+      <ul class="mini plain"><li>Italian · native</li><li>English · C1</li><li>Spanish</li></ul>
+    </article>
+    <article class="tile t-wide t-side">
+      <h3>Other projects</h3>
+      <p>An industrial patent application with 3D-printed prototypes, a cryptocurrency built from scratch and a controller for hydroponic growing systems.</p>
+    </article>
+    <article class="tile t-full t-contact" data-b="contact">
+      <h2>Looking for someone who brings together design, no-code and marketing? Let's talk.</h2>
+      <div class="links"><a class="btn primary" href="https://www.linkedin.com/in/parenti-edoardo" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="mailto:parentiedoardo@gmail.com">parentiedoardo@gmail.com</a><a class="btn" href="https://github.com/parentiedoardo" target="_blank" rel="noopener">GitHub</a></div>
+    </article>
+  </main>
+
+  <footer>© 2026 Edoardo Parenti</footer>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <dialog class="pdlg" id="project-dialog" aria-labelledby="pdlg-title">
+    <button class="pdlg-close" type="button" aria-label="Close" data-close>×</button>
+    <img class="pdlg-shot" id="pdlg-shot" src="" alt="" width="1440" height="900">
+    <div class="pdlg-body">
+      <div class="p-top"><img class="mark" id="pdlg-logo" src="" alt="" width="40" height="40"><div><h3 id="pdlg-title"></h3><span class="domain" id="pdlg-domain"></span></div></div>
+      <p id="pdlg-desc"></p>
+      <ul class="feat" id="pdlg-feat"></ul>
+      <div class="pdlg-actions"><a class="btn primary" id="pdlg-link" href="#" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a><button class="btn" type="button" data-close>Close</button></div>
+    </div>
+  </dialog>
+  <dialog class="pdlg ddlg" id="detail-dialog" aria-label="Details">
+    <button class="pdlg-close" type="button" aria-label="Close" data-close>×</button>
+    <div class="ddlg-body" id="ddlg-body"></div>
+  </dialog>
+<template id="d-case-analisi-concorrenza">
+  <figure class="d-hero"><a href="../img/analisi-concorrenza-1-analisi.jpg" target="_blank" rel="noopener" class="d-hero-link"><img class="d-hero-img" src="../img/analisi-concorrenza-1-analisi.jpg" alt="Analysis screen: table and bars comparing an item's list price, discount and net price with three competitors" width="1440" height="905"></a><figcaption class="d-hero-cap">Item analysis: list price, discount and net price compared with competitors.</figcaption></figure>
+  <div class="d-thumbs"><button type="button" class="d-thumb is-on" data-src="../img/analisi-concorrenza-1-analisi.jpg" data-alt="Analysis screen: table and bars comparing an item's list price, discount and net price with three competitors" data-cap="Item analysis: list price, discount and net price compared with competitors."><img src="../img/analisi-concorrenza-1-analisi.jpg" alt="" width="1440" height="905" loading="lazy"><span class="sr">Show: Item analysis: list price, discount and net price compared with competitors.</span></button><button type="button" class="d-thumb" data-src="../img/analisi-concorrenza-2-segnalazione.jpg" data-alt="Report screen: chart of discounted prices, deviation from the reported price and report details" data-cap="A price reported from the field, with the margin calculated automatically."><img src="../img/analisi-concorrenza-2-segnalazione.jpg" alt="" width="1440" height="1044" loading="lazy"><span class="sr">Show: A price reported from the field, with the margin calculated automatically.</span></button><button type="button" class="d-thumb" data-src="../img/analisi-concorrenza-3-dati.jpg" data-alt="Data screen: statistics on reports, users and items coded per competitor" data-cap="Marketing dashboard: reports, users and price list coverage."><img src="../img/analisi-concorrenza-3-dati.jpg" alt="" width="1440" height="1260" loading="lazy"><span class="sr">Show: Marketing dashboard: reports, users and price list coverage.</span></button></div>
+  <div class="ddlg-text">
+    <span class="eyebrow">Sales</span>
+    <h3 class="d-title">Competitor Analysis</h3>
+    <p class="d-tag">Competitor prices in the sales team's pocket.</p>
+    <div class="case-text">
+          <div><h4>The problem</h4><p>Sales reps needed to tell within seconds whether a competitor's price was really lower and how much margin they had left to respond. Competitor price lists and discounts were scattered across different files, hard to look up while with a customer.</p></div>
+          <div><h4>The solution</h4>
+            <ul class="feat">
+              <li>Item search that also works from a competitor's product code, with an instant comparison of list price, discount and net price</li>
+              <li>Reporting of a price seen in the field, with automatic calculation of deviation, effective discount and margin</li>
+              <li>A marketing dashboard with reports, overpriced products, price list coverage and update alerts</li>
+            </ul></div>
+          <div><h4>My role</h4><p>Requirements analysis with the sales team, UI/UX design, data model and formulas, development in Glide and user training.</p></div>
+    </div>
+    <div class="d-tools"><h4>Tools</h4><div class="tags"><span class="chip plain">Glide</span><span class="chip plain">UI/UX</span><span class="chip plain">Data model</span></div></div>
+  </div>
+</template>
+<template id="d-case-projects-management">
+  <figure class="d-hero"><a href="../img/projects-1-dashboard.jpg" target="_blank" rel="noopener" class="d-hero-link"><img class="d-hero-img" src="../img/projects-1-dashboard.jpg" alt="Dashboard: charts of projects by product line and by sector, latest projects and projects by country" width="1440" height="1371"></a><figcaption class="d-hero-cap">Dashboard: projects by product line, sector and country.</figcaption></figure>
+  <div class="d-thumbs"><button type="button" class="d-thumb is-on" data-src="../img/projects-1-dashboard.jpg" data-alt="Dashboard: charts of projects by product line and by sector, latest projects and projects by country" data-cap="Dashboard: projects by product line, sector and country."><img src="../img/projects-1-dashboard.jpg" alt="" width="1440" height="1371" loading="lazy"><span class="sr">Show: Dashboard: projects by product line, sector and country.</span></button><button type="button" class="d-thumb" data-src="../img/projects-2-prodotti.jpg" data-alt="Catalogue of product lines and table of the products quoted in projects" data-cap="Product lines and products quoted in projects."><img src="../img/projects-2-prodotti.jpg" alt="" width="1440" height="901" loading="lazy"><span class="sr">Show: Product lines and products quoted in projects.</span></button><button type="button" class="d-thumb" data-src="../img/projects-3-dettaglio.jpg" data-alt="Project page with description, information and a box of restricted data" data-cap="Project page, with restricted data visible only to managers."><img src="../img/projects-3-dettaglio.jpg" alt="" width="1440" height="898" loading="lazy"><span class="sr">Show: Project page, with restricted data visible only to managers.</span></button></div>
+  <div class="ddlg-text">
+    <span class="eyebrow">International sales</span>
+    <h3 class="d-title">Projects Management</h3>
+    <p class="d-tag">Every customer project, from every branch, in one place.</p>
+    <div class="case-text">
+          <div><h4>The problem</h4><p>Branches were running customer projects in different countries, each with its own files. There was no overall view of which products were being proposed, in which sectors and with which opportunities, and one branch's experience never reached the others.</p></div>
+          <div><h4>The solution</h4>
+            <ul class="feat">
+              <li>A dashboard of projects by product line, application sector and country, with a map and the latest entries</li>
+              <li>A page for each project with description, photos, quoted products, competitors, advantages of our solution and comments</li>
+              <li>Restricted data (customer, potential market) visible only to branch managers and administrators</li>
+              <li>A catalogue of product lines listing every product quoted in projects</li>
+            </ul></div>
+          <div><h4>My role</h4><p>Design of the data structure and role-based permissions, UI/UX, development in Glide and rollout to the international branches.</p></div>
+    </div>
+    <div class="d-tools"><h4>Tools</h4><div class="tags"><span class="chip plain">Glide</span><span class="chip plain">Maps</span><span class="chip plain">Roles and permissions</span></div></div>
+  </div>
+</template>
+<template id="d-case-marketing-hub">
+  <figure class="d-hero"><a href="../img/marketing-hub-2-proposte.jpg" target="_blank" rel="noopener" class="d-hero-link"><img class="d-hero-img" src="../img/marketing-hub-2-proposte.jpg" alt="Content proposals awaiting approval, AI area for ideas and post statistics by category" width="1440" height="938"></a><figcaption class="d-hero-cap">Proposals to approve, AI-generated ideas and statistics by category.</figcaption></figure>
+  <div class="d-thumbs"><button type="button" class="d-thumb is-on" data-src="../img/marketing-hub-2-proposte.jpg" data-alt="Content proposals awaiting approval, AI area for ideas and post statistics by category" data-cap="Proposals to approve, AI-generated ideas and statistics by category."><img src="../img/marketing-hub-2-proposte.jpg" alt="" width="1440" height="938" loading="lazy"><span class="sr">Show: Proposals to approve, AI-generated ideas and statistics by category.</span></button><button type="button" class="d-thumb" data-src="../img/marketing-hub-1-home.jpg" data-alt="Marketing Hub home with the goals and the network of offices" data-cap="Home: the plan's goals and the network of offices."><img src="../img/marketing-hub-1-home.jpg" alt="" width="1440" height="812" loading="lazy"><span class="sr">Show: Home: the plan's goals and the network of offices.</span></button><button type="button" class="d-thumb" data-src="../img/marketing-hub-3-post.jpg" data-alt="Post page with status, date, text and the month's calendar" data-cap="A post's page with status, date and shared calendar."><img src="../img/marketing-hub-3-post.jpg" alt="" width="1440" height="762" loading="lazy"><span class="sr">Show: A post's page with status, date and shared calendar.</span></button></div>
+  <div class="ddlg-text">
+    <span class="eyebrow">Marketing</span>
+    <h3 class="d-title">Marketing Hub</h3>
+    <p class="d-tag">One communication plan for headquarters and every branch.</p>
+    <div class="case-text">
+          <div><h4>The problem</h4><p>Headquarters and branches each posted on LinkedIn on their own, with different messages and timing. Ideas for new content got lost in email threads and there was no shared calendar.</p></div>
+          <div><h4>The solution</h4>
+            <ul class="feat">
+              <li>A hub where every office proposes content (products, case studies, events) with text, images and files</li>
+              <li>An approval workflow with status, publication date and a shared calendar</li>
+              <li>AI-generated ideas for new posts, from a guided prompt based on the style of posts already published</li>
+              <li>Statistics on published posts by category, to keep the editorial plan balanced</li>
+            </ul></div>
+          <div><h4>My role</h4><p>Designed the editorial process, designed and built the app in Glide, integrated AI into the workflow and coordinated with the branches.</p></div>
+    </div>
+    <div class="d-tools"><h4>Tools</h4><div class="tags"><span class="chip plain">Glide</span><span class="chip plain">AI</span><span class="chip plain">LinkedIn</span><span class="chip plain">Calendar</span></div></div>
+  </div>
+</template>
+<template id="d-exp-0">
+  <div class="ddlg-text">
+    <span class="eyebrow">Experience</span>
+    <div class="d-role"><time>12/2022 – present</time>          <h3>Web Designer, Marketing Lead Italy and No-Code Developer</h3>
+          <div class="org">SIT S.p.A. · Milan</div>
+          <ul class="feat">
+            <li>Built 5 no-code Progressive Web Apps to streamline internal business processes</li>
+            <li>UI/UX design of the B2B e-commerce site, with around 30,000 products</li>
+            <li>Global digital marketing for 10 branches and Italian data analysis with Power BI</li>
+            <li>Project management of the customer satisfaction benchmark</li>
+            <li>Brought AI into the company strategy and augmented reality into marketing</li>
+          </ul></div>
+  </div>
+</template>
+<template id="d-exp-1">
+  <div class="ddlg-text">
+    <span class="eyebrow">Experience</span>
+    <div class="d-role"><time>2026 – present</time>          <h3>Founder and Developer</h3>
+          <div class="org">EnoList, Firmadocumenti, TweakBlock</div>
+          <p>Ideation, development, launch and management of digital products.</p></div>
+  </div>
+</template>
+<template id="d-exp-2">
+  <div class="ddlg-text">
+    <span class="eyebrow">Experience</span>
+    <div class="d-role"><time>07/2019 – present</time>          <h3>Co-founder and Project Manager</h3>
+          <div class="org">Customeasy S.r.l.S. · web agency, Melegnano</div>
+          <p>Started a small web agency from scratch: leading the team, finding clients and partners, digital marketing campaigns, data analysis and strategy.</p></div>
+  </div>
+</template>
+<template id="d-exp-3">
+  <div class="ddlg-text">
+    <span class="eyebrow">Experience</span>
+    <div class="d-role"><time>06/2018 – present</time>          <h3>IT Consultant</h3>
+          <div class="org">Freelance</div>
+          <p>Strategic consulting for businesses, integration of tools and technologies, website development, social campaigns, email marketing, graphic design and 3D product renders.</p></div>
+  </div>
+</template>
+<template id="d-exp-4">
+  <div class="ddlg-text">
+    <span class="eyebrow">Experience</span>
+    <div class="d-role"><time>06/2016 – 07/2020</time>          <h3>Technical Support and Web Designer</h3>
+          <div class="org">Beginning S.r.l.</div>
+          <p>Web design, marketing activities and photorealistic renders.</p></div>
+    <div class="d-role"><time>06/2012 – 05/2016</time>          <h3>Technical Designer</h3>
+          <div class="org">I.T.I.D. S.r.l.</div>
+          <p>Design of industrial air-conditioning systems (HVAC).</p></div>
+  </div>
+</template>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var classic = document.getElementById('view-classic');
+  var bento = document.getElementById('view-bento');
+  var btn = document.getElementById('style-toggle');
+  function apply(style) {
+    var isBento = style === 'bento';
+    root.setAttribute('data-style', isBento ? 'bento' : 'classic');
+    classic.hidden = isBento;
+    bento.hidden = !isBento;
+    btn.querySelector('span').textContent = isBento ? 'Classic style' : 'Bento style';
+    btn.setAttribute('aria-pressed', isBento ? 'true' : 'false');
+    try { localStorage.setItem('portfolio-style', style); } catch (e) {}
+  }
+  var saved = 'bento';
+  try { saved = localStorage.getItem('portfolio-style') || 'bento'; } catch (e) {}
+  if (location.hash === '#bento') saved = 'bento';
+  if (location.hash === '#classico' || location.hash === '#classic') saved = 'classic';
+  apply(saved);
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-style') === 'bento' ? 'classic' : 'bento');
+    window.scrollTo(0, 0);
+  });
+  bento.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-goto]');
+    if (!t) return;
+    apply('classic');
+    var el = document.getElementById(t.getAttribute('data-goto'));
+    if (el) el.scrollIntoView();
+  });
+})();
+
+(function () {
+  var data = {"tweakblock": {"name": "TweakBlock", "url": "https://tweakblock.com/", "dom": "tweakblock.com", "desc": "Born from a real need: while building web apps in Glide, I had to write, compare and check the code of the Rich Text component. I built an online editor and, project after project, turned it into a complete tool for anyone building apps with Glide.", "feats": ["Code validation and script detection", "Inline CSS, removal of empty lines and spaces, automatic indentation", "Emulator of the Glide editor's structure", "Library of ready-made components and storage for custom code"]}, "enolist": {"name": "EnoList", "url": "https://enolist.com/", "dom": "enolist.com", "desc": "QR code digital menu for bars, restaurants and wine bars. Owners update prices and availability from their phone and guests see the changes instantly, with nothing to reprint and no app to install.", "feats": ["Menu import from a photo or PDF", "One QR per table, 10 menu styles, filter for the 14 EU allergens", "Automatic translation into 6 languages, daily specials and happy hour", "Bookings, staff shifts and QR analytics"]}, "firmadocumenti": {"name": "Firmadocumenti", "url": "https://firmadocumenti.app/", "dom": "firmadocumenti.app", "desc": "Sign PDFs right in the browser: the document is processed locally and never leaves the device. Built for individuals and small businesses signing quotes and contracts.", "feats": ["Typed, drawn or uploaded signatures, plus date and text fields", "Multi-page documents, optimised for touch", "Online payments integrated with Stripe"]}, "toolhub": {"name": "ToolHub", "url": "https://parentiedoardo.github.io/toolhub/", "dom": "parentiedoardo.github.io/toolhub", "desc": "A personal launcher that groups by category the digital tools I use every day, with in-browser saving and sync to the repository.", "feats": []}, "splitview": {"name": "SplitView", "url": "https://parentiedoardo.github.io/splitview/", "dom": "parentiedoardo.github.io/splitview", "desc": "Generates a Windows or macOS script that opens real Chrome windows arranged in a grid across one or two monitors, with a preview and exportable presets.", "feats": []}};
+  var dlg = document.getElementById('project-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var $ = function (id) { return document.getElementById(id); };
+  function open(k) {
+    var p = data[k]; if (!p) return false;
+    $('pdlg-title').textContent = p.name;
+    $('pdlg-domain').textContent = p.dom;
+    $('pdlg-desc').textContent = p.desc;
+    $('pdlg-logo').src = '../img/logos/' + k + '.svg';
+    $('pdlg-shot').src = '../img/siti/' + k + '.jpg';
+    $('pdlg-shot').alt = p.name + ' home page';
+    var ul = $('pdlg-feat'); ul.innerHTML = '';
+    p.feats.forEach(function (f) { var li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
+    ul.hidden = !p.feats.length;
+    $('pdlg-link').href = p.url;
+    dlg.showModal();
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('dialog')) {
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+      return;
+    }
+    var t = e.target.closest('[data-project]');
+    if (t && open(t.getAttribute('data-project'))) e.preventDefault();
+  });
+})();
+
+(function () {
+  var dlg = document.getElementById('detail-dialog');
+  var body = document.getElementById('ddlg-body');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  function open(k) {
+    var t = document.getElementById('d-' + k); if (!t) return false;
+    body.innerHTML = ''; body.appendChild(t.content.cloneNode(true));
+    dlg.showModal(); body.scrollTop = 0; dlg.scrollTop = 0;
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var r = e.target.closest('.reveal');
+    if (r) r.classList.toggle('is-revealed');
+    if (e.target.closest('#detail-dialog')) {
+      var th = e.target.closest('.d-thumb');
+      if (th) {
+        var img = body.querySelector('.d-hero-img');
+        img.src = th.dataset.src; img.alt = th.dataset.alt;
+        body.querySelector('.d-hero-link').href = th.dataset.src;
+        body.querySelector('.d-hero-cap').textContent = th.dataset.cap;
+        body.querySelectorAll('.d-thumb').forEach(function (b) { b.classList.toggle('is-on', b === th); });
+      }
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+      return;
+    }
+    var d = e.target.closest('[data-detail]');
+    if (d && open(d.getAttribute('data-detail'))) e.preventDefault();
+  });
+})();
+
+(function () {
+  var btn = document.getElementById('to-top');
+  var root = document.documentElement;
+  function onScroll() { btn.classList.toggle('is-on', window.scrollY > 500); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  btn.addEventListener('click', function () {
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  });
+  document.querySelector('header.top nav').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (root.getAttribute('data-style') !== 'bento') return;
+    var el = document.querySelector('[data-b="' + a.getAttribute('href').slice(1) + '"]');
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+  });
+})();
+</script>
+</body>
+</html>
