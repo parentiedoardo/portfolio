@@ -425,6 +425,21 @@ header.top .lang-switch a:hover { color: var(--ink); background: var(--bg); }
 .lang-switch [aria-current] { background: var(--ink); color: var(--bg); }
 .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 </style>
+<!-- Statistiche visite (GoatCounter, senza cookie) -->
+<script data-goatcounter="https://GC_CODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var h = a.getAttribute('href'), ev = null;
+  if (/linkedin\.com/i.test(h)) ev = 'click-linkedin';
+  else if (/^mailto:/i.test(h)) ev = 'click-email';
+  else if (/\.pdf($|\?)/i.test(h) || /\bcv\b/i.test(h)) ev = 'click-cv';
+  if (!ev) return;
+  var lang = document.documentElement.lang || 'it';
+  window.goatcounter.count({ path: ev + '-' + lang, title: a.textContent.trim().slice(0, 60), event: true });
+});
+</script>
 </head>
 <body>
 <div class="wrap">
