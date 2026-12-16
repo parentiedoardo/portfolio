@@ -183,6 +183,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; font-
 
 /* Formazione, lingue, altri progetti */
 .role .feat { margin-top: 8px; }
+.edu .role { grid-template-columns: minmax(0, 1fr); }
 .edu { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 40px; align-items: start; }
 .langs { display: grid; gap: 4px; }
 .langs h4 { margin: 0 0 6px; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -753,20 +754,16 @@ document.addEventListener('click', function (e) {
     <div class="edu">
       <div class="timeline">
         <div class="role">
-          <time>Glide</time>
           <div><h3>Certificazione Glide, livelli 1 e 2</h3><div class="org">Sviluppo di app no-code</div></div>
         </div>
         <div class="role">
-          <time>02 – 06/2017</time>
           <div><h3>Programmazione Java e MySQL</h3><div class="org">ANT Milano · Java base 240 h e intermedio 200 h</div></div>
         </div>
         <div class="role">
-          <time>10/2015 – 01/2016</time>
           <div><h3>Perfezionamento della lingua inglese, livello C1</h3><div class="org">EC English Language Centres · Londra</div></div>
         </div>
         <div class="role">
-          <time>Diploma</time>
-          <div><h3>Perito Meccanico</h3><div class="org">I.I.S. G. Giorgi · Milano</div></div>
+          <div><h3>Diploma di Perito Meccanico</h3><div class="org">I.I.S. G. Giorgi · Milano</div></div>
         </div>
       </div>
       <aside class="langs" aria-label="Lingue">
