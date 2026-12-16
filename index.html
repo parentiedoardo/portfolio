@@ -116,7 +116,8 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .sec-head p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 30em; }
 
 /* Progetti */
-.projects { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.projects { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } .projects > .project:last-child { grid-column: 1 / -1; } }
 .project {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
   padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0;
@@ -182,6 +183,7 @@ footer { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; font-
 
 /* Formazione, lingue, altri progetti */
 .role .feat { margin-top: 8px; }
+.edu .role { grid-template-columns: minmax(0, 1fr); }
 .edu { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 40px; align-items: start; }
 .langs { display: grid; gap: 4px; }
 .langs h4 { margin: 0 0 6px; font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -288,6 +290,18 @@ img.mark { border-radius: 10px; object-fit: contain; }
   .t-photo { aspect-ratio: 4 / 3; }
   .mini li { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+
+/* ToolHub: strumento personale nelle competenze */
+.th-card { margin-top: 28px; display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.th-card:hover { border-color: var(--ink); }
+.th-card .th-txt { flex: 1; min-width: 0; }
+.th-card .th-k { color: var(--muted); }
+.th-card .th-d { display: block; color: var(--muted); font-size: .95rem; margin-top: 2px; }
+.th-card .more { flex: none; color: var(--accent); font-weight: 600; }
+.th-mini { margin-top: auto; padding: 12px 14px; gap: 12px; border-radius: 14px; }
+.th-mini .mark { width: 32px; height: 32px; border-radius: 8px; }
+@media (max-width: 600px) { .th-card > .more { display: none; } }
 
 /* Correzione: un elemento hidden resta nascosto anche se ha display grid */
 [hidden] { display: none !important; }
@@ -517,7 +531,7 @@ document.addEventListener('click', function (e) {
 
   <section id="progetti" aria-labelledby="h-progetti">
     <div class="sec-head">
-      <h2 id="h-progetti">Progetti</h2>
+      <h2 id="h-progetti">Progetti personali</h2>
       <p>Prodotti online e in uso, ognuno costruito e mantenuto da me.</p>
     </div>
 
@@ -545,6 +559,18 @@ document.addEventListener('click', function (e) {
         <img class="shot" src="img/siti/tweakblock.jpg" alt="Home page di TweakBlock" width="1440" height="900" loading="lazy">
       </article>
 
+      <article class="project" data-project="splitview">
+          <div class="p-top">
+            <img class="mark" src="img/logos/splitview.svg" alt="" width="40" height="40">
+            <div>
+              <h3>SplitView</h3>
+              <span class="domain">parentiedoardo.github.io/splitview</span>
+            </div>
+          </div>
+          <p>Genera uno script per Windows o macOS che apre finestre reali di Chrome disposte a griglia su uno o due monitor, con anteprima e preset esportabili.</p>
+          <div class="meta"><span class="chip">Produttività</span><span class="chip plain">Uso personale</span></div>
+          <a class="more" href="https://parentiedoardo.github.io/splitview/" data-project="splitview">Apri la scheda <span aria-hidden="true">→</span></a>
+      </article>
       <article class="project" data-project="enolist">
           <div class="p-top">
             <img class="mark" src="img/logos/enolist.svg" alt="" width="40" height="40">
@@ -582,31 +608,6 @@ document.addEventListener('click', function (e) {
           <a class="more" href="https://firmadocumenti.app/" data-project="firmadocumenti">Apri la scheda <span aria-hidden="true">→</span></a>
       </article>
 
-      <article class="project" data-project="toolhub">
-          <div class="p-top">
-            <img class="mark" src="img/logos/toolhub.svg" alt="" width="40" height="40">
-            <div>
-              <h3>ToolHub</h3>
-              <span class="domain">parentiedoardo.github.io/toolhub</span>
-            </div>
-          </div>
-          <p>Launcher personale che raccoglie per categoria gli strumenti digitali che uso ogni giorno, con salvataggio nel browser e sincronizzazione sul repository.</p>
-          <div class="meta"><span class="chip">GitHub Pages</span><span class="chip plain">Uso personale</span></div>
-          <a class="more" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub">Apri la scheda <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="project" data-project="splitview">
-          <div class="p-top">
-            <img class="mark" src="img/logos/splitview.svg" alt="" width="40" height="40">
-            <div>
-              <h3>SplitView</h3>
-              <span class="domain">parentiedoardo.github.io/splitview</span>
-            </div>
-          </div>
-          <p>Genera uno script per Windows o macOS che apre finestre reali di Chrome disposte a griglia su uno o due monitor, con anteprima e preset esportabili.</p>
-          <div class="meta"><span class="chip">Produttività</span><span class="chip plain">Uso personale</span></div>
-          <a class="more" href="https://parentiedoardo.github.io/splitview/" data-project="splitview">Apri la scheda <span aria-hidden="true">→</span></a>
-      </article>
 
     </div>
   </section>
@@ -657,9 +658,9 @@ document.addEventListener('click', function (e) {
     </div>
     <div class="skills">
       <div>
-        <h3>Design e UI/UX</h3>
-        <p>Interfacce per siti, e-commerce B2B e app.</p>
-        <div class="tags"><span class="chip plain">Figma</span><span class="chip plain">Adobe Creative Suite</span><span class="chip plain">Banani</span><span class="chip plain">Lucidchart</span><span class="chip plain">Canva</span><span class="chip plain">WordPress</span></div>
+        <h3>Intelligenza artificiale</h3>
+        <p>Nella strategia aziendale e dentro i prodotti.</p>
+        <div class="tags"><span class="chip plain">OpenAI API</span><span class="chip plain">ChatGPT</span><span class="chip plain">Claude</span><span class="chip plain">DeepSeek</span><span class="chip plain">Gemini</span><span class="chip plain">Midjourney</span><span class="chip plain">ElevenLabs</span><span class="chip plain">Luma AI</span><span class="chip plain">Runway</span></div>
       </div>
       <div>
         <h3>No-code e automazioni</h3>
@@ -677,9 +678,9 @@ document.addEventListener('click', function (e) {
         <div class="tags"><span class="chip plain">HTML/CSS/JS</span><span class="chip plain">React</span><span class="chip plain">Python</span><span class="chip plain">Java + MySQL</span><span class="chip plain">VS Code</span><span class="chip plain">CodePen</span><span class="chip plain">GitHub</span><span class="chip plain">Vercel</span><span class="chip plain">Cloudflare</span><span class="chip plain">Stripe</span><span class="chip plain">Resend</span></div>
       </div>
       <div>
-        <h3>AI</h3>
-        <p>Nella strategia aziendale e dentro i prodotti.</p>
-        <div class="tags"><span class="chip plain">Claude</span><span class="chip plain">OpenAI API</span><span class="chip plain">ChatGPT</span><span class="chip plain">DeepSeek</span><span class="chip plain">Gemini</span><span class="chip plain">Midjourney</span><span class="chip plain">ElevenLabs</span><span class="chip plain">Luma AI</span><span class="chip plain">Runway</span></div>
+        <h3>Design e UI/UX</h3>
+        <p>Interfacce per siti, e-commerce B2B e app.</p>
+        <div class="tags"><span class="chip plain">Figma</span><span class="chip plain">Adobe Creative Suite</span><span class="chip plain">Banani</span><span class="chip plain">Lucidchart</span><span class="chip plain">Canva</span><span class="chip plain">WordPress</span></div>
       </div>
       <div>
         <h3>3D e progettazione</h3>
@@ -687,6 +688,7 @@ document.addEventListener('click', function (e) {
         <div class="tags"><span class="chip plain">AutoCAD 2D</span><span class="chip plain">SolidWorks</span><span class="chip plain">KeyShot</span><span class="chip plain">Twinmotion</span><span class="chip plain">Stampa 3D</span></div>
       </div>
     </div>
+    <a class="th-card" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub"><img class="mark" src="img/logos/toolhub.svg" alt="" width="40" height="40"><span class="th-txt"><b>ToolHub</b> <span class="th-k">· I miei strumenti</span><span class="th-d">Strumento personale: launcher che raccoglie per categoria gli strumenti digitali che uso ogni giorno, sincronizzato su GitHub.</span></span><span class="more">Apri la scheda <span aria-hidden="true">→</span></span></a>
   </section>
 
   <section id="esperienza" aria-labelledby="h-esperienza">
@@ -701,24 +703,17 @@ document.addEventListener('click', function (e) {
           <h3>Web designer, Referente Marketing Italia e No-code developer</h3>
           <div class="org">SIT S.p.A. · Milano</div>
           <ul class="feat">
-            <li>Realizzate 5 Progressive Web App no-code per semplificare i processi aziendali interni</li>
+            <li>Realizzate 5 Progressive Web App no-code in Glide per semplificare i processi aziendali interni, tra cui: confronto prezzi con la concorrenza per la forza vendita, con margine calcolato in automatico; gestione dei progetti clienti di tutte le filiali, con permessi per ruolo; piano di comunicazione LinkedIn condiviso tra sede e filiali, con spunti generati dall'AI</li>
             <li>Progettazione UI/UX dell'e-commerce B2B, con circa 30.000 prodotti</li>
             <li>Gestione del marketing digitale a livello globale per 10 filiali e analisi dati Italia con Power BI</li>
-            <li>Project management del benchmark di customer satisfaction</li>
-            <li>Introduzione dell'AI nella strategia aziendale e della realtà aumentata nel marketing</li>
+            <li>Gestione dei fornitori esterni per lo sviluppo e la manutenzione dei siti web del gruppo (SIT S.p.A., SIT-Elatech negli USA, Scaglia S.r.l.) e dell'e-commerce SIT</li>
+            <li>Formazione, in lingua inglese, di uno stagista sui fondamenti di AI, API, automazioni no-code e JSON</li>
+            <li>Introduzione dell'AI nella strategia aziendale e nel marketing</li>
           </ul>
         </div>
       </div>
       <div class="role">
-        <time>2026 – oggi</time>
-        <div>
-          <h3>Fondatore e sviluppatore</h3>
-          <div class="org">EnoList, Firmadocumenti, TweakBlock</div>
-          <p>Ideazione, sviluppo, lancio e gestione di prodotti digitali.</p>
-        </div>
-      </div>
-      <div class="role">
-        <time>07/2019 – oggi</time>
+        <time>07/2019 – 2023</time>
         <div>
           <h3>Co-fondatore e Project manager</h3>
           <div class="org">Customeasy S.r.l.S. · web agency, Melegnano</div>
@@ -759,20 +754,16 @@ document.addEventListener('click', function (e) {
     <div class="edu">
       <div class="timeline">
         <div class="role">
-          <time>Glide</time>
           <div><h3>Certificazione Glide, livelli 1 e 2</h3><div class="org">Sviluppo di app no-code</div></div>
         </div>
         <div class="role">
-          <time>02 – 06/2017</time>
           <div><h3>Programmazione Java e MySQL</h3><div class="org">ANT Milano · Java base 240 h e intermedio 200 h</div></div>
         </div>
         <div class="role">
-          <time>10/2015 – 01/2016</time>
           <div><h3>Perfezionamento della lingua inglese, livello C1</h3><div class="org">EC English Language Centres · Londra</div></div>
         </div>
         <div class="role">
-          <time>Diploma</time>
-          <div><h3>Perito Meccanico</h3><div class="org">I.I.S. G. Giorgi · Milano</div></div>
+          <div><h3>Diploma di Perito Meccanico</h3><div class="org">I.I.S. G. Giorgi · Milano</div></div>
         </div>
       </div>
       <aside class="langs" aria-label="Lingue">
@@ -846,22 +837,19 @@ document.addEventListener('click', function (e) {
       <p class="side-note">In parallelo lancio prodotti miei, come TweakBlock, EnoList, Firmadocumenti e un formattatore di formule matematiche: il mio laboratorio per sperimentare tecnologie e validare idee.</p>
     </article>
 
-    <h2 class="b-label" data-b="progetti">Progetti</h2>
+    <h2 class="b-label" data-b="progetti">Progetti personali</h2>
     <a class="tile t-proj t-wide" href="https://tweakblock.com/" data-project="tweakblock">
       <img class="mark" src="img/logos/tweakblock.svg" alt="" width="48" height="48">
       <h3>TweakBlock</h3><p>Editor online per scrivere, verificare e ottimizzare il codice Rich Text delle app Glide, con libreria di componenti pronti.</p><span class="domain">Apri la scheda →</span></a>
-    <a class="tile t-proj" href="https://enolist.com/" data-project="enolist">
-      <img class="mark" src="img/logos/enolist.svg" alt="" width="48" height="48">
-      <h3>EnoList</h3><p>Menu digitale con QR code per bar, ristoranti ed enoteche: aggiornato dal telefono, in 6 lingue.</p><span class="domain">Apri la scheda →</span></a>
-    <a class="tile t-proj" href="https://firmadocumenti.app/" data-project="firmadocumenti">
-      <img class="mark" src="img/logos/firmadocumenti.svg" alt="" width="48" height="48">
-      <h3>Firmadocumenti</h3><p>Firma di PDF nel browser, senza caricare il documento su un server.</p><span class="domain">Apri la scheda →</span></a>
-    <a class="tile t-proj t-wide" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub">
-      <img class="mark" src="img/logos/toolhub.svg" alt="" width="48" height="48">
-      <h3>ToolHub</h3><p>Il launcher con gli strumenti digitali che uso ogni giorno.</p><span class="domain">Apri la scheda →</span></a>
     <a class="tile t-proj t-wide" href="https://parentiedoardo.github.io/splitview/" data-project="splitview">
       <img class="mark" src="img/logos/splitview.svg" alt="" width="48" height="48">
       <h3>SplitView</h3><p>Finestre di Chrome disposte a griglia su uno o due monitor.</p><span class="domain">Apri la scheda →</span></a>
+    <a class="tile t-proj t-wide" href="https://enolist.com/" data-project="enolist">
+      <img class="mark" src="img/logos/enolist.svg" alt="" width="48" height="48">
+      <h3>EnoList</h3><p>Menu digitale con QR code per bar, ristoranti ed enoteche: aggiornato dal telefono, in 6 lingue.</p><span class="domain">Apri la scheda →</span></a>
+    <a class="tile t-proj t-wide" href="https://firmadocumenti.app/" data-project="firmadocumenti">
+      <img class="mark" src="img/logos/firmadocumenti.svg" alt="" width="48" height="48">
+      <h3>Firmadocumenti</h3><p>Firma di PDF nel browser, senza caricare il documento su un server.</p><span class="domain">Apri la scheda →</span></a>
 
     <h2 class="b-label" data-b="casi-studio">Casi di studio</h2>
     <article class="tile t-case t-wide" data-detail="case-analisi-concorrenza">
@@ -880,14 +868,14 @@ document.addEventListener('click', function (e) {
     <h2 class="b-label">Profilo</h2>
     <article class="tile t-wide t-skills" data-b="competenze">
       <h3>Competenze</h3>
-      <div class="tags"><span class="chip plain">Figma</span><span class="chip plain">UI/UX</span><span class="chip plain">Glide</span><span class="chip plain">PWA</span><span class="chip plain">Zapier</span><span class="chip plain">Make</span><span class="chip plain">Power BI</span><span class="chip plain">Google Analytics</span><span class="chip plain">Google Ads</span><span class="chip plain">HTML/CSS/JS</span><span class="chip plain">WordPress</span><span class="chip plain">Stripe</span><span class="chip plain">Vercel</span><span class="chip plain">Claude</span><span class="chip plain">ChatGPT</span><span class="chip plain">Base44</span><span class="chip plain">Lovable</span><span class="chip plain">Brevo</span><span class="chip plain">Python</span><span class="chip plain">React</span><span class="chip plain">AutoCAD</span><span class="chip plain">SolidWorks</span><span class="chip plain">KeyShot</span></div>
+      <div class="tags"><span class="chip plain">OpenAI API</span><span class="chip plain">ChatGPT</span><span class="chip plain">Claude</span><span class="chip plain">Glide</span><span class="chip plain">PWA</span><span class="chip plain">Zapier</span><span class="chip plain">Make</span><span class="chip plain">Base44</span><span class="chip plain">Lovable</span><span class="chip plain">Power BI</span><span class="chip plain">Google Analytics</span><span class="chip plain">Google Ads</span><span class="chip plain">Brevo</span><span class="chip plain">HTML/CSS/JS</span><span class="chip plain">React</span><span class="chip plain">Python</span><span class="chip plain">Stripe</span><span class="chip plain">Vercel</span><span class="chip plain">Figma</span><span class="chip plain">UI/UX</span><span class="chip plain">WordPress</span><span class="chip plain">AutoCAD</span><span class="chip plain">SolidWorks</span><span class="chip plain">KeyShot</span></div>
+      <a class="th-card th-mini" href="https://parentiedoardo.github.io/toolhub/" data-project="toolhub"><img class="mark" src="img/logos/toolhub.svg" alt="" width="32" height="32"><span class="th-txt"><b>ToolHub</b> <span class="th-k">· I miei strumenti</span><span class="th-d">Il mio launcher personale con gli strumenti digitali che uso ogni giorno.</span></span><span class="more" aria-hidden="true">→</span></a>
     </article>
     <article class="tile t-wide t-exp" data-b="esperienza">
       <h3>Esperienza</h3>
       <ul class="mini">
         <li><button class="exp-btn" type="button" data-detail="exp-0"><time>2022 – oggi</time><span><b>Web designer e No-code developer</b> · SIT S.p.A.</span><i aria-hidden="true">›</i></button></li>
-        <li><button class="exp-btn" type="button" data-detail="exp-1"><time>2026 – oggi</time><span><b>Fondatore</b> · EnoList, Firmadocumenti, TweakBlock</span><i aria-hidden="true">›</i></button></li>
-        <li><button class="exp-btn" type="button" data-detail="exp-2"><time>2019 – oggi</time><span><b>Co-fondatore e Project manager</b> · Customeasy</span><i aria-hidden="true">›</i></button></li>
+        <li><button class="exp-btn" type="button" data-detail="exp-2"><time>2019 – 2023</time><span><b>Co-fondatore e Project manager</b> · Customeasy</span><i aria-hidden="true">›</i></button></li>
         <li><button class="exp-btn" type="button" data-detail="exp-3"><time>2018 – oggi</time><span><b>Consulente IT</b> · Freelance</span><i aria-hidden="true">›</i></button></li>
         <li><button class="exp-btn" type="button" data-detail="exp-4"><time>2012 – 2020</time><span><b>Web design e progettazione tecnica</b> · Beginning, I.T.I.D.</span><i aria-hidden="true">›</i></button></li>
       </ul>
@@ -994,26 +982,19 @@ document.addEventListener('click', function (e) {
     <div class="d-role"><time>12/2022 – oggi</time>          <h3>Web designer, Referente Marketing Italia e No-code developer</h3>
           <div class="org">SIT S.p.A. · Milano</div>
           <ul class="feat">
-            <li>Realizzate 5 Progressive Web App no-code per semplificare i processi aziendali interni</li>
+            <li>Realizzate 5 Progressive Web App no-code in Glide per semplificare i processi aziendali interni, tra cui: confronto prezzi con la concorrenza per la forza vendita, con margine calcolato in automatico; gestione dei progetti clienti di tutte le filiali, con permessi per ruolo; piano di comunicazione LinkedIn condiviso tra sede e filiali, con spunti generati dall'AI</li>
             <li>Progettazione UI/UX dell'e-commerce B2B, con circa 30.000 prodotti</li>
             <li>Gestione del marketing digitale a livello globale per 10 filiali e analisi dati Italia con Power BI</li>
-            <li>Project management del benchmark di customer satisfaction</li>
-            <li>Introduzione dell'AI nella strategia aziendale e della realtà aumentata nel marketing</li>
+            <li>Gestione dei fornitori esterni per lo sviluppo e la manutenzione dei siti web del gruppo (SIT S.p.A., SIT-Elatech negli USA, Scaglia S.r.l.) e dell'e-commerce SIT</li>
+            <li>Formazione, in lingua inglese, di uno stagista sui fondamenti di AI, API, automazioni no-code e JSON</li>
+            <li>Introduzione dell'AI nella strategia aziendale e nel marketing</li>
           </ul></div>
-  </div>
-</template>
-<template id="d-exp-1">
-  <div class="ddlg-text">
-    <span class="eyebrow">Esperienza</span>
-    <div class="d-role"><time>2026 – oggi</time>          <h3>Fondatore e sviluppatore</h3>
-          <div class="org">EnoList, Firmadocumenti, TweakBlock</div>
-          <p>Ideazione, sviluppo, lancio e gestione di prodotti digitali.</p></div>
   </div>
 </template>
 <template id="d-exp-2">
   <div class="ddlg-text">
     <span class="eyebrow">Esperienza</span>
-    <div class="d-role"><time>07/2019 – oggi</time>          <h3>Co-fondatore e Project manager</h3>
+    <div class="d-role"><time>07/2019 – 2023</time>          <h3>Co-fondatore e Project manager</h3>
           <div class="org">Customeasy S.r.l.S. · web agency, Melegnano</div>
           <p>Ho avviato da zero una piccola web agency: guida del team, ricerca di clienti e partner, campagne di marketing digitale, analisi dati e strategia.</p></div>
   </div>
