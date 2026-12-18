@@ -13,6 +13,8 @@
 <link rel="alternate" hreflang="it" href="https://parentiedoardo.github.io/portfolio/">
 <link rel="alternate" hreflang="en" href="https://parentiedoardo.github.io/portfolio/en/">
 <link rel="alternate" hreflang="x-default" href="https://parentiedoardo.github.io/portfolio/">
+<link rel="icon" type="image/svg+xml" href="../img/logo/marchio.svg">
+<link rel="apple-touch-icon" href="../img/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Sora:wght@300;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -83,6 +85,15 @@ header.top {
   padding-block: 28px 0;
   font-family: var(--f-mono); font-size: .8rem; color: var(--muted);
 }
+header.top .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+header.top .brand img { width: 30px; height: 30px; display: block; }
+header.top .brand .logo-scuro { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) header.top .brand .logo-chiaro { display: none; }
+  :root:not([data-theme="light"]) header.top .brand .logo-scuro { display: block; }
+}
+:root[data-theme="dark"] header.top .brand .logo-chiaro { display: none; }
+:root[data-theme="dark"] header.top .brand .logo-scuro { display: block; }
 header.top nav { display: flex; gap: 18px; flex-wrap: wrap; }
 header.top a { color: var(--muted); text-decoration: none; }
 header.top a:hover { color: var(--ink); }
@@ -461,7 +472,7 @@ document.addEventListener('click', function (e) {
 
 
   <header class="top">
-    <span>edoardo parenti</span>
+    <a class="brand" href="#top" aria-label="Edoardo Parenti"><img class="logo-chiaro" src="../img/logo/marchio.svg" alt="" width="30" height="30"><img class="logo-scuro" src="../img/logo/marchio-scuro.svg" alt="" width="30" height="30"><span>edoardo parenti</span></a>
     <div class="top-right">
     <nav aria-label="Sections">
       <a href="#about">about</a>
